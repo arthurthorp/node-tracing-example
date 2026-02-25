@@ -1,9 +1,16 @@
 import { FastifyInstance } from 'fastify';
+import { trace, context } from '@opentelemetry/api';
 
 let count = 0;
 
 export default async function appRoutes(app: FastifyInstance) {
   app.get('/alunos', async (_, reply) => {
+    const span = trace.getSpan(context.active());
+
+    if (!span) {
+      return reply.status(500).send({ message: 'Internal server error' });
+    }
+
     count++;
     if (count === 1) {
       const students = await app.db('alunos').select('*');
@@ -19,6 +26,7 @@ export default async function appRoutes(app: FastifyInstance) {
         message: 'Bad Query',
       };
 
+      span.setAttribute('http.response_payload', JSON.stringify(payload));
       return reply.status(202).send(payload);
     }
 
@@ -33,6 +41,7 @@ export default async function appRoutes(app: FastifyInstance) {
         message: 'Better response!',
       };
 
+      span.setAttribute('http.response_payload', JSON.stringify(payload));
       return reply.send(payload);
     }
 
