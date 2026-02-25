@@ -12,7 +12,7 @@ const sdk = new NodeSDK({
   serviceName: 'node-tracing-example',
   instrumentations: [new KnexInstrumentation(), new HttpInstrumentation()],
   traceExporter: new OTLPTraceExporter({
-    url: 'http://localhost:4318/v1/traces',
+    url: process.env.TRACE_EXPORTER_URL,
     compression: CompressionAlgorithm.GZIP,
   }),
 });
