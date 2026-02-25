@@ -1,9 +1,12 @@
 {
   "name": "tracing-example",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "main.ts",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts"
+    "dev": "tsx watch src/server.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write ."
   },
   "repository": {
     "type": "git",
@@ -12,24 +15,32 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/arthurthorp/node-tracing-example/issues"
   },
   "homepage": "https://github.com/arthurthorp/node-tracing-example#readme",
   "description": "",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.6",
     "@types/node": "^25.3.0",
-    "ts-node-dev": "^2.0.0",
-    "typescript": "^5.9.3"
+    "eslint": "^10.0.2",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",
     "@opentelemetry/instrumentation-http": "^0.212.0",
     "@opentelemetry/instrumentation-knex": "^0.56.0",
     "@opentelemetry/sdk-node": "^0.212.0",
+    "dotenv": "^17.3.1",
     "fastify": "^5.7.4",
+    "fastify-plugin": "^5.1.0",
     "knex": "^3.1.0",
-    "pg": "^8.18.0"
+    "pg": "^8.18.0",
+    "tsx": "^4.21.0"
   }
 }
