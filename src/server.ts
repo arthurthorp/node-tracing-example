@@ -1,7 +1,10 @@
+import { initializeTracing } from './infra/tracing/initialize';
+initializeTracing();
+
 import 'dotenv/config';
 import Fastify from 'fastify';
 
-import databasePlugin from './database/database.plugin';
+import databasePlugin from './infra/database/database.plugin';
 import appRoutes from './routes/app.route';
 
 const PORT = 8080;
